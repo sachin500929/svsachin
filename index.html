@@ -2,62 +2,247 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarketingPro - Digital Marketing Agency</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Recognition Demo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .app {
+      width: min(960px, 100%);
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      margin: 0 0 1rem;
+      color: #94a3b8;
+    }
+
+    .viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    video,
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #startBtn {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    #captureBtn {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    #clearBtn {
+      background: #fb7185;
+      color: #4c0519;
+    }
+
+    .status,
+    .note {
+      margin-top: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 0.5rem;
+      background: #1d4ed8;
+      color: #dbeafe;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.8rem;
+      vertical-align: middle;
+    }
+  </style>
 </head>
 
-<body class="bg-white text-gray-800">
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
-    <div class="container mx-auto px-6 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4">Grow Your Business with <span class="text-yellow-300">MarketingPro</span></h1>
-      <p class="text-lg md:text-xl mb-8">Expert digital marketing solutions to boost your brand online.</p>
-      <a href="#services" class="bg-yellow-400 hover:bg-yellow-300 text-gray-800 font-semibold py-3 px-6 rounded-full transition duration-300">Our Services</a>
-    </div>
-  </section>
+<body>
+  <main class="app">
+    <h1>Face Recognition App <span class="badge">Browser Demo</span></h1>
+    <p class="subtitle">Register your face, then the app continuously checks whether the current face matches your saved descriptor.</p>
 
-  <!-- Services Section -->
-  <section id="services" class="py-16 bg-gray-50">
-    <div class="container mx-auto px-6">
-      <h2 class="text-3xl font-bold text-center mb-12">What We Offer</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <img src="https://img.icons8.com/color/96/seo.png" alt="SEO" class="mx-auto mb-4">
-          <h3 class="text-xl font-semibold mb-2">Search Engine Optimization</h3>
-          <p class="text-gray-600">Improve your visibility on search engines and drive more traffic to your website.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <img src="https://img.icons8.com/color/96/social-media.png" alt="Social Media" class="mx-auto mb-4">
-          <h3 class="text-xl font-semibold mb-2">Social Media Marketing</h3>
-          <p class="text-gray-600">Engage with your audience on all the major social media platforms.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
-          <img src="https://img.icons8.com/color/96/google-adwords.png" alt="PPC" class="mx-auto mb-4">
-          <h3 class="text-xl font-semibold mb-2">Pay-Per-Click Advertising</h3>
-          <p class="text-gray-600">Maximize your ROI with targeted Google Ads campaigns.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section class="viewport">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+    </section>
 
-  <!-- CTA Section -->
-  <section class="bg-purple-600 text-white py-16">
-    <div class="container mx-auto px-6 text-center">
-      <h2 class="text-3xl font-bold mb-4">Ready to Take Your Business to the Next Level?</h2>
-      <p class="mb-6">Let us create a custom digital marketing strategy just for you.</p>
-      <a href="#contact" class="bg-yellow-400 hover:bg-yellow-300 text-gray-800 font-semibold py-3 px-6 rounded-full transition duration-300">Get in Touch</a>
+    <div class="controls">
+      <button id="startBtn">1) Start Camera</button>
+      <button id="captureBtn" disabled>2) Register Face</button>
+      <button id="clearBtn" disabled>Clear Registered Face</button>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="bg-gray-800 text-white py-8">
-    <div class="container mx-auto px-6 text-center">
-      <p>&copy; 2025 MarketingPro. All rights reserved.</p>
-    </div>
-  </footer>
+    <p class="status" id="status">Status: waiting for camera start.</p>
+    <p class="note">Tip: keep only one face in the frame while registering for best recognition quality.</p>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('overlay');
+    const statusText = document.getElementById('status');
+    const startBtn = document.getElementById('startBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
+    const DETECTOR_OPTS = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+    const MATCH_THRESHOLD = 0.48;
+
+    let modelsReady = false;
+    let detectionLoop = null;
+    let referenceDescriptor = null;
+
+    function setStatus(message) {
+      statusText.textContent = `Status: ${message}`;
+    }
+
+    async function loadModels() {
+      if (modelsReady) return;
+      setStatus('loading face models...');
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+        faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+      ]);
+      modelsReady = true;
+      setStatus('models loaded. start your camera.');
+    }
+
+    async function getSingleFaceResult() {
+      return faceapi
+        .detectSingleFace(video, DETECTOR_OPTS)
+        .withFaceLandmarks()
+        .withFaceDescriptor();
+    }
+
+    function drawResult(result, label) {
+      const dims = faceapi.matchDimensions(canvas, video, true);
+      const resized = faceapi.resizeResults(result, dims);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (!resized) return;
+      const drawBox = new faceapi.draw.DrawBox(resized.detection.box, {
+        label,
+        boxColor: label.startsWith('MATCH') ? '#22c55e' : '#fb7185'
+      });
+      drawBox.draw(canvas);
+    }
+
+    async function startDetectionLoop() {
+      if (detectionLoop) clearInterval(detectionLoop);
+
+      detectionLoop = setInterval(async () => {
+        const result = await getSingleFaceResult();
+        if (!result) {
+          drawResult(null, '');
+          setStatus('no face detected.');
+          return;
+        }
+
+        if (!referenceDescriptor) {
+          drawResult(result, 'Face found');
+          setStatus('face detected. press "Register Face" to save.');
+          return;
+        }
+
+        const distance = faceapi.euclideanDistance(referenceDescriptor, result.descriptor);
+        const isMatch = distance < MATCH_THRESHOLD;
+        const verdict = isMatch ? `MATCH (${distance.toFixed(3)})` : `NO MATCH (${distance.toFixed(3)})`;
+
+        drawResult(result, verdict);
+        setStatus(isMatch ? 'recognized registered face.' : 'detected a different face.');
+      }, 700);
+    }
+
+    async function startCamera() {
+      try {
+        await loadModels();
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        video.srcObject = stream;
+        await video.play();
+        captureBtn.disabled = false;
+        clearBtn.disabled = false;
+        setStatus('camera running. ready to register face.');
+        await startDetectionLoop();
+      } catch (error) {
+        setStatus(`camera/model error: ${error.message}`);
+      }
+    }
+
+    async function registerFace() {
+      const result = await getSingleFaceResult();
+      if (!result) {
+        setStatus('cannot register: no clear face found.');
+        return;
+      }
+      referenceDescriptor = result.descriptor;
+      drawResult(result, 'REGISTERED');
+      setStatus('face registered. recognition is now active.');
+    }
+
+    function clearRegisteredFace() {
+      referenceDescriptor = null;
+      setStatus('cleared registered face. register again.');
+    }
+
+    startBtn.addEventListener('click', startCamera);
+    captureBtn.addEventListener('click', registerFace);
+    clearBtn.addEventListener('click', clearRegisteredFace);
+  </script>
 </body>
 
 </html>
